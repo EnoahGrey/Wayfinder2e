@@ -1,13 +1,17 @@
 CREATE DATABASE IF NOT EXISTS Trivium;
 USE Trivium;
 
+DROP TABLE IF EXISTS site_content;
+DROP TABLE IF EXISTS users;
+
 -- Create the users table with role-based access
 CREATE TABLE users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL UNIQUE,
-    email VARCHAR(100) NOT NULL UNIQUE,
-    password_hash VARCHAR(255) NOT NULL,
+    userID INT AUTO_INCREMENT PRIMARY KEY,
+    userName VARCHAR(50) NOT NULL UNIQUE,
+    userEmail VARCHAR(100) NOT NULL UNIQUE,
+    userPassword VARCHAR(255) NOT NULL,
     role ENUM('user', 'admin') NOT NULL DEFAULT 'user',
+    userKey VARCHAR(255) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -22,3 +26,4 @@ CREATE TABLE site_content (
 );
 
 drop DATABASE IF EXISTS site_auth;
+
