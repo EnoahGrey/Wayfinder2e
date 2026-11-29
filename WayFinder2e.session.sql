@@ -1,5 +1,6 @@
 CREATE DATABASE IF NOT EXISTS Trivium;
 USE Trivium;
+SELECT * FROM users;
 
 DROP TABLE IF EXISTS site_content;
 DROP TABLE IF EXISTS users;
@@ -11,9 +12,15 @@ CREATE TABLE users (
     userEmail VARCHAR(100) NOT NULL UNIQUE,
     userPassword VARCHAR(255) NOT NULL,
     role ENUM('user', 'admin') NOT NULL DEFAULT 'user',
-    userKey VARCHAR(255) NOT NULL,
+    userKey VARCHAR(255) NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+INSERT INTO users (userName, userEmail, userPassword, role)
+VALUES ('Enoah', 'enoahgrey@gmail.com', '2Tailc@t', 'admin');
+
+ALTER TABLE users
+MODIFY COLUMN userKey VARCHAR(255) NULL;
 
 -- Optional: Create a table for the data admins will edit
 CREATE TABLE site_content (
@@ -24,6 +31,8 @@ CREATE TABLE site_content (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
 );
+
+
 
 drop DATABASE IF EXISTS site_auth;
 

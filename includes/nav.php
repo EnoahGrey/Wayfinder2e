@@ -34,7 +34,7 @@
         </ul>
     </li>
     <li class="nav-right">
-        <a href="/login/userPage.php">User Page</a>
+        <a href="/login/loginPage.php">Login</a>
         <ul class="dropdown">
             <li><a>User Profile</a></li>
             <li><a href="/login/userCharacters.php">Characters</a></li>

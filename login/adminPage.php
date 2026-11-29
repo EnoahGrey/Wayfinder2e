@@ -47,17 +47,7 @@ session_start(); //prevents people from typing in page addresses and accessing w
     <header><?php include '../includes/header.php'; ?></header>
     <nav class="navbar"><?php include '../includes/nav.php'; ?></nav>
     <main>
-        <h3 id="err"><?=$msg?></h3>
-        <form method="post">
-            <div class="gridContainer">
-                <div class="item1"><h3>User Login</h3></div>
-                <div class="item2">Email Address</div>
-                <div class="item3"><input type="text" id="txtEmail" name="txtEmail" required size="60"></div>
-                <div class="item4">Password</div>
-                <div class="item5"><input type="password" id="txtPassword" name="txtPassword" required size="60"></div>
-                <div class="item6"><input type="submit" value="Login"></div>
-            </div>
-        </form>
+        <p> Admin things here </p>
     </main>
     <footer><?php include '../includes/footer.php'; ?></footer>
 </body>
