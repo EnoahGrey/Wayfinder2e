@@ -3,13 +3,6 @@
         <a href="/index.php">Home</a>        
     </li>
     <li>
-        <a href="/login/userPage.php">User Page</a>
-        <ul class="dropdown">
-            <li><a>User Profile</a></li>
-            <li><a href="/login/userCharacters.php">Characters</a></li>
-        </ul>
-    </li>
-    <li>
         <a href="/PathfinderSociety2e/pathfinderSociety.php">Pathfinder 2e</a>
         <ul class="dropdown">
             <li><a>Getting Started</a></li>
@@ -38,6 +31,13 @@
         <ul class="dropdown">
             <li><a href="#">Trouble Ticket</a></li>
             <li><a href="#">Contact Us</a></li>
+        </ul>
+    </li>
+    <li class="nav-right">
+        <a href="/login/userPage.php">User Page</a>
+        <ul class="dropdown">
+            <li><a>User Profile</a></li>
+            <li><a href="/login/userCharacters.php">Characters</a></li>
         </ul>
     </li>
 </ul>

@@ -2,6 +2,7 @@
     /* Reset and main horizontal bar */
     .navbar {
       width: 100%;
+      padding: 0 20px;
       background-color: #2a2435;
       font-family: Arial, sans-serif;
     }
@@ -70,4 +71,8 @@
 
     .dropdown li a:hover {
       background-color: #222;
+    }
+
+    .nav-right {
+      margin-left: auto;
     }
