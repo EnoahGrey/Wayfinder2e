@@ -12,25 +12,13 @@
     <header><?php include '../includes/header.php'; ?></header>
     <nav class="navbar"><?php include '../includes/nav.php'; ?></nav>
     <main>
-        <style>
-            .listContainer {
-                text-align: center;
-            }
-            .centeredList {
-                display: inline-block;
-                text-align: left;
-                width: 60%;
-            }
-            .centeredList li {
-                margin-bottom: 10px;
-            }
-        </style>
         <h1>About Pathfinder 2e</h1><br>
         <p class="centeredList">
             Pathfinder 2e (Pathfinder Second Edition) is a fantasy tabletop roleplaying game published by Paizo that launched in 2019. 
             Originally rooted in Dungeons & Dragons 3rd/3.5 edition, it is a distinct overhaul that emphasizes tactical combat, deep 
             character customization, and structured rules for Game Masters.
-        </p><br><br>
+        </p>
+        <br><br>
         <h2>Core Mechanics</h2><br>
         <p class="listContainer">
             <ul class="centeredList">
@@ -39,7 +27,8 @@
                 <li>Proficiency Ranks: Character abilities scale across ranks—untrained, trained, expert, master, and legendary—often adding character level plus a rank bonus.</li>
                 <li>Modes of Play: Gameplay shifts between encounters (tactical combat), exploration (traveling and investigating), and downtime (crafting, earning income, and long-term projects).</li>
             </ul>            
-        </p><br><br>
+        </p>
+        <br><br>
         <h2>Character Creation & Progression</h2><br>
         <p class="listContainer">
             <ul class="centeredList">

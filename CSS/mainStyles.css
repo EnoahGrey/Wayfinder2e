@@ -6,3 +6,21 @@ main {
     color: #f7f3f3;
     padding: 50px;
 }
+
+.content-wrapper {
+    width: 60%;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.listContainer {
+    text-align: center;
+}
+.centeredList {
+    display: inline-block;
+    text-align: left;
+    width: 60%;
+}
+.centeredList li {
+    margin-bottom: 10px;
+}

@@ -12,10 +12,14 @@
     <header><?php include 'includes/header.php'; ?></header>
     <nav class="navbar"><?php include 'includes/nav.php'; ?></nav>
     <main>
-        <p>
-            The Trivium's mission is to provide a comprehensive resource for Players, Game Masters, and Game Organizers who seek to explore and support the rich world of 
-            tabletop role-playing games produced by Paizo Inc.
-        </p>
+        <div content-wrapper>
+            <h1>About Trivium</h1><br>
+            <p class="centeredList">
+                Trivium is a comprehensive resource for players, game masters, and organizers of tabletop role-playing games produced by Paizo Inc. 
+                It provides information, tools, and support for those interested in exploring the rich world of Pathfinder and other Paizo games.
+            </p>
+            <br><br>
+        </div>
     </main>
     <footer><?php include 'includes/footer.php'; ?></footer>
 </body>
