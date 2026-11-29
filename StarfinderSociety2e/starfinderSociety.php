@@ -10,7 +10,7 @@
     <header><?php include '../includes/header.php'; ?></header>
     <nav class="navbar"><?php include '../includes/nav.php'; ?></nav>
     <main>
-        <p>There is text here.</p>
+        <p>About Starfinder 2e</p>
     </main>
     <footer><?php include '../includes/footer.php'; ?></footer>
 </body>

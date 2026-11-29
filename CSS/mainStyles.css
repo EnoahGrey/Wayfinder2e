@@ -1,7 +1,8 @@
 main {
-    width:60%;
+    width: 100%;
     font-size: 1.2em;
     text-align: center;
     min-height: 400px;
     color: #f7f3f3;
+    padding: 50px;
 }
