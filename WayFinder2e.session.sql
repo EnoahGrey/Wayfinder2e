@@ -19,6 +19,8 @@ CREATE TABLE users (
 INSERT INTO users (userName, userEmail, userPassword, role)
 VALUES ('Enoah', 'enoahgrey@gmail.com', '2Tailc@t', 'admin');
 
+SELECT * FROM users;
+
 ALTER TABLE users
 MODIFY COLUMN userKey VARCHAR(255) NULL;
 
@@ -32,6 +34,19 @@ CREATE TABLE site_content (
     FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
 );
 
+CREATE TABLE role (
+    roleID INT AUTO_INCREMENT PRIMARY KEY,
+    roleName VARCHAR(150) NOT NULL
+);
+
+INSERT INTO role (roleName)
+VALUES ('admin');
+
+SELECT * FROM role;
+
+UPDATE users
+SET userPassword = 'CF9993796D8C40F786664B57DBF58F30', userKey = '1042a68e0570d549334be228e8685425'
+WHERE userName = 'Enoah';
 
 
 drop DATABASE IF EXISTS site_auth;

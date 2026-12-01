@@ -1,14 +1,16 @@
 <?php
 session_start(); //prevents people from typing in page addresses and accessing without logging in
-$msg = " ";
+$msg="";
 
     if(!empty($_POST["txtEmail"])){
         if(!empty($_POST["txtPassword"])){
-            include '../includes/db.php'; //connects to database
+
             $email = $_POST["txtEmail"];
             $password = $_POST["txtPassword"];
 
-            $sql = mysqli_prepare($con, "SELECT userID, userEmail, userPassword, 'role', userKey FROM users WHERE memberEmail=?"); //This line, use '?' never another variable. Safe from hacking
+            include '../includes/db.php'; //connects to database
+
+            $sql = mysqli_prepare($con, "SELECT userID, userEmail, userPassword, role, userKey FROM users WHERE userEmail=?"); //This line, use '?' never another variable. Safe from hacking
             mysqli_stmt_bind_param($sql, "s", $email); //binds the variable to the statement. 's' is a string, 'i' is an integer, 'd' is a double, 'b' is a blob
             mysqli_stmt_execute($sql);
             $result = mysqli_stmt_get_result($sql);
@@ -21,12 +23,16 @@ $msg = " ";
 
                 if($password==$DBPass){
                     $_SESSION["role"] = $row["role"];
-                    $_SESSION["UID"] = $row["user"];
-                    if($row["role"] == 1){
+                    $_SESSION["UID"] = $row["userID"];
+                    if($row["role"] == 'admin'){
                         header("Location: adminPage.php");
+                        exit();
                     }else{
                         header("Location: userPage.php");
+                        exit();
                     }
+                } else {
+                    $msg = "Invalid email or password.";
                 }
             } else {
                 $msg = "Invalid email or password.";

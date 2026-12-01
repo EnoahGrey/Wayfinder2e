@@ -4,14 +4,20 @@ session_start(); //prevents people from typing in page addresses and accessing w
 //Security randomly generating GUID 'format originally '%04X%04X-%04X-%04X-%04X%04X%04X'
 $UserKey = sprintf('%04X%04X%04X%04X%04X%04X%04X%04X',
     mt_rand(0,65535), mt_rand(0,65535), mt_rand(0, 65535),
-    mt-rand(16384, 20479), mt_rand(32768, 49151), mt_rand(0, 65535),
+    mt_rand(16384, 20479), mt_rand(32768, 49151), mt_rand(0, 65535),
     mt_rand(0, 65535), mt_rand(0, 65535));
 
     //echo md5("fishing" . $UserKey);
 
     $err="";
+    $Username = "";
+    $Password = "";
+    $Password2 = "";
+    $Email = "";
+
     if($_SESSION["role"]!='admin'){
         header("Location: index.php");
+        exit();
     }
 
     if(isset($_POST["btnSubmit"])){ //did they click add new member?
@@ -51,19 +57,31 @@ $UserKey = sprintf('%04X%04X%04X%04X%04X%04X%04X%04X',
         }
 
         //if no errors, will touch the database
-        if($err==" "){
+        if($err==""){
             include '../includes/db.php'; //Connect to Database
             $HashedPass = md5($Password . $UserKey);
 
-            $sql = mysqli_prepare($con, "INSERT INTO users (userName, userEmail, userPassword, role, userKey) VALUES (?,?,?,?,?)");
-            mysqli_stmt_bind_param($sql, "sssss", $Username, $Email, $HashedPass, $Role, $UserKey); //'s' is a string, 'i' is an integer
-            mysqli_stmt_execute($sql);
-
-            $Username = "";
-            $Password = "";
-            $Password2 = "";
-            $Email = "";
-            $err="Member added to Database";
+            try{
+                $sql = mysqli_prepare($con, "INSERT INTO users (userName, userEmail, userPassword, role, userKey) VALUES (?,?,?,?,?)");
+                mysqli_stmt_bind_param($sql, "sssss", $Username, $Email, $HashedPass, $Role, $UserKey); //'s' is a string, 'i' is an integer
+                mysqli_stmt_execute($sql);
+                
+                $err="Member added to Database";
+                // clear form fields on success
+                $_POST = []; // Clears the $_POST array
+                $Username = ""; 
+                $Password = ""; 
+                $Password2 = ""; 
+                $Role = ""; 
+                $Email = "";
+            } catch (mysqli_sql_exception $ex) {
+                // Error code 1062 is MySQL's code for a duplicate unique entry
+                if ($ex->getCode() == 1062) {
+                    $err = "That username or email is already registered.";
+                } else {
+                    $err = "Database error: " . $ex->getMessage();
+                }
+            }
         }
     }
 ?>
@@ -128,7 +146,7 @@ $UserKey = sprintf('%04X%04X%04X%04X%04X%04X%04X%04X',
                 <div class="item3"><input type="text" name="txtUsername" id="txtUsername" value="<?=$Username?>" minlength="5" size="60"></div>
                 <div class="item4">Password</div>
                 <div class="item5"><input type="text" name="txtPassword" id="txtPassword"
-                                            value="<?=$Password?>" pattern="(?=.*d)(?=/*[a-z])(?=.*[A-Z]).{5,}"
+                                            value="<?=$Password?>" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{5,}"
                                             placeholder="Must contain a number, upper and lower case letter, and at least 5 characters" size="60"></div>
                 <div class="item6">Retype Password</div>
                 <div class="item7"><input type="password" name="txtPassword2" id="txtPassword2" value="<?=$Password2?>" minlength="5" size="60"></div>
@@ -142,9 +160,9 @@ $UserKey = sprintf('%04X%04X%04X%04X%04X%04X%04X%04X',
                                 $rs = mysqli_query($con, "SELECT * FROM role");
                                 while ($row = mysqli_fetch_array($rs)) //fill an array with table data
                                 {
-                                    $role = $row['roleValue'];
-                                    $Role = $row['role'];
-                                    echo "<option value='$Role'>$role</option>";
+                                    $role = $row['roleID'];
+                                    $Role = $row['roleName'];
+                                    echo "<option value='$role'>$Role</option>";
                                 }                                
                             } catch (mysqli_sql_exception $ex) {
                                 echo $ex;
