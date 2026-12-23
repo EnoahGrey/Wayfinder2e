@@ -1,0 +1,64 @@
+USE Trivium;
+
+CREATE TABLE paizo_rpg_subclasses (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    class_id INT UNSIGNED NOT NULL,
+    system_version ENUM('sf2e', 'pf2e') NOT NULL,
+    subclass_category VARCHAR(100) NOT NULL, -- e.g. 'Connection', 'Fighting Style', 'Paradox', 'Anchor'
+    subclass_name VARCHAR(100) NOT NULL,
+    url_path VARCHAR(100) NOT NULL,
+    source_book VARCHAR(100) NOT NULL,
+    description TEXT,
+
+    -- Direct Fixed Level 1 Grants (Leave NULL if the subclass grants a player choice instead)
+    granted_tradition ENUM('arcane', 'divine', 'occult', 'primal') NULL,
+    granted_skill VARCHAR(50) NULL,
+    granted_feat_name VARCHAR(100) NULL,
+
+    -- Flexible Rule Data for spells, choice prompts (e.g. skill_choice, feat_choice), and proficiency_grants
+    rules_json LONGTEXT NOT NULL CHECK (JSON_VALID(rules_json)),
+
+    -- Metadata
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    UNIQUE KEY uq_class_category_url (class_id, subclass_category, url_path),
+    CONSTRAINT fk_subclass_class
+        FOREIGN KEY (class_id) REFERENCES paizo_rpg_classes(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+USE Trivium;
+
+CREATE TABLE paizo_rpg_class_features (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    class_id INT UNSIGNED NOT NULL,
+    subclass_id INT UNSIGNED NULL,
+    system_version ENUM('sf2e', 'pf2e') NOT NULL,
+    level_unlocked TINYINT UNSIGNED NOT NULL,
+    feature_name VARCHAR(100) NOT NULL,
+    url_path VARCHAR(100) NOT NULL,
+    feature_type ENUM('feature', 'feat_slot', 'skill_increase', 'proficiency_upgrade', 'attribute_boost') NOT NULL,
+    source_book VARCHAR(100) NOT NULL,
+    description TEXT,
+
+    -- Machine-readable grants (e.g., proficiency bumps, feat slot types, scaling formulas)
+    rules_json LONGTEXT NOT NULL CHECK (JSON_VALID(rules_json)),
+
+    -- Metadata
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    UNIQUE KEY uq_class_feature_level_url (class_id, subclass_id, level_unlocked, url_path),
+    CONSTRAINT fk_feature_class
+        FOREIGN KEY (class_id) REFERENCES paizo_rpg_classes(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    CONSTRAINT fk_feature_subclass
+        FOREIGN KEY (subclass_id) REFERENCES paizo_rpg_subclasses(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

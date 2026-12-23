@@ -51,3 +51,45 @@ WHERE userName = 'Enoah';
 
 drop DATABASE IF EXISTS site_auth;
 
+USE Trivium;
+
+CREATE TABLE paizo_rpg_classes (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    system_version ENUM('sf2e', 'pf2e') NOT NULL,
+    class_name VARCHAR(100) NOT NULL,
+    url_path VARCHAR(100) NOT NULL,
+    description TEXT,
+    source_book VARCHAR(100) NOT NULL,
+    
+    -- Core Chassis Stats
+    hp_per_level TINYINT UNSIGNED NOT NULL,
+    key_attribute_options LONGTEXT NOT NULL CHECK (JSON_VALID(key_attribute_options)), -- e.g. '["wis"]' or '["str", "dex"]'
+    additional_trained_skills TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    
+    -- Initial Proficiencies
+    perception ENUM('untrained', 'trained', 'expert', 'master', 'legendary') NOT NULL,
+    fortitude ENUM('untrained', 'trained', 'expert', 'master', 'legendary') NOT NULL,
+    reflex ENUM('untrained', 'trained', 'expert', 'master', 'legendary') NOT NULL,
+    will ENUM('untrained', 'trained', 'expert', 'master', 'legendary') NOT NULL,
+    
+    -- Initial Combat & Magic Proficiencies
+    simple_weapons ENUM('untrained', 'trained', 'expert', 'master', 'legendary') NOT NULL,
+    martial_weapons ENUM('untrained', 'trained', 'expert', 'master', 'legendary') NOT NULL,
+    advanced_weapons ENUM('untrained', 'trained', 'expert', 'master', 'legendary') NOT NULL,
+    unarmed_attacks ENUM('untrained', 'trained', 'expert', 'master', 'legendary') NOT NULL,
+    
+    unarmored_defense ENUM('untrained', 'trained', 'expert', 'master', 'legendary') NOT NULL,
+    light_armor ENUM('untrained', 'trained', 'expert', 'master', 'legendary') NOT NULL,
+    medium_armor ENUM('untrained', 'trained', 'expert', 'master', 'legendary') NOT NULL,
+    heavy_armor ENUM('untrained', 'trained', 'expert', 'master', 'legendary') NOT NULL,
+    
+    class_dc ENUM('untrained', 'trained', 'expert', 'master', 'legendary') NOT NULL,
+    spell_attack_dc ENUM('untrained', 'trained', 'expert', 'master', 'legendary') NOT NULL,
+    
+    -- Metadata
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    UNIQUE KEY uq_system_url_path (system_version, url_path)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

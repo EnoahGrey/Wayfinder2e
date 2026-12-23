@@ -1,0 +1,56 @@
+==================================================================================
+                        1. CLASS & PROGRESSION TABLES
+==================================================================================
+  [ paizo_rpg_classes ]  <-- (Built & Mystic Inserted)
+   * PK: id
+   * system_version ('sf2e' | 'pf2e')
+   * class_name, url_path, hp_per_level
+   * key_attribute_options (JSON)
+   * initial proficiencies (perception, saves, weapons, armor, DCs)
+      |
+      +--- 1:N ---> [ paizo_rpg_subclasses ]  <-- (Built & Akashic/Elemental Inserted)
+      |              * PK: id
+      |              * FK: class_id -> paizo_rpg_classes.id
+      |              * subclass_category, subclass_name, url_path
+      |              * granted_tradition, granted_skill, granted_feat_name
+      |              * rules_json (epiphany/connection spells, choices)
+      |
+      +--- 1:N ---> [ paizo_rpg_class_features ]  <-- (Built & Milestones Seeded)
+      |              * PK: id
+      |              * FK: class_id -> paizo_rpg_classes.id
+      |              * FK: subclass_id -> paizo_rpg_subclasses.id (Nullable)
+      |              * level_unlocked (1-20), feature_name, feature_type, rules_json
+      |
+      +--- 1:N ---> [ paizo_rpg_class_spellcasting ]  <-- (Next to Build)
+                     * PK: id
+                     * FK: class_id -> paizo_rpg_classes.id
+                     * level (1-20), cantrips, rank_1 .. rank_10
+
+==================================================================================
+                    2. ORIGINS & RULES COMPENDIUM (TO BUILD)
+==================================================================================
+  [ paizo_rpg_ancestries ] --- 1:N ---> [ paizo_rpg_heritages ] (ancestry_id NULL = Versatile)
+  [ paizo_rpg_backgrounds ] -- N:1 ---> [ paizo_rpg_feats ] (granted background skill feat)
+  [ paizo_rpg_spells ] <---- M:N -----> [ paizo_rpg_traits ] (via junction tables)
+  [ paizo_rpg_items ]  <---- M:N -----> [ paizo_rpg_traits ] (via junction tables)
+
+==================================================================================
+                      3. USER & CHARACTER STATE (TO BUILD)
+==================================================================================
+  [ members ]  <-- (Your Existing Website Login Table)
+   * PK: id
+      |
+      +--- 1:N ---> [ paizo_rpg_characters ]
+                     * PK: id
+                     * FK: member_id     -> members.id
+                     * FK: ancestry_id   -> paizo_rpg_ancestries.id
+                     * FK: heritage_id   -> paizo_rpg_heritages.id
+                     * FK: background_id -> paizo_rpg_backgrounds.id
+                     * FK: class_id      -> paizo_rpg_classes.id
+                     * FK: subclass_id   -> paizo_rpg_subclasses.id
+                        |
+                        +--- 1:N ---> [ paizo_rpg_character_attributes ] (Boosts per tier)
+                        +--- 1:N ---> [ paizo_rpg_character_feats ]      (FK: feat_id)
+                        +--- 1:N ---> [ paizo_rpg_character_skills ]     (Rank increases)
+                        +--- 1:N ---> [ paizo_rpg_character_spells ]     (FK: spell_id)
+                        +--- 1:N ---> [ paizo_rpg_character_inventory ]  (FK: item_id)
