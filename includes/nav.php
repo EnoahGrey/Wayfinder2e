@@ -22,7 +22,7 @@
         <a href="/Pilgrimage/thePilgrimage.php">The Pilgrimage</a>
         <ul class="dropdown">
             <li><a>Getting Started</a></li>
-            <li><a href="#">Character Creation</a></li>
+            <li><a href="/Pilgrimage/pilgrimageCharacterCreation.php">Character Creation</a></li>
             <li><a href="#">Find a Game</a></li>
         </ul>
     </li>
